@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asesmen Diagnostik TP 3 — Prasyarat TP 1 dan TP 2</title>
+<meta name="claude:search" content="Halaman asesmen diagnostik berisi delapan soal pilihan ganda tentang medan magnet, gaya magnetik, fluks, hukum Faraday, dan hukum Lenz. Siswa mengerjakan lalu mengirim kode jawaban; guru memasukkan kode, melihat kategori kesiapan, dan membentuk kelompok heterogen otomatis. Tampilan bersih seperti lembar ujian bernomor dengan papan kelompok.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE: tenang, jelas, ramah untuk siswa XII dan guru · IDEA: lembar diagnostik bernomor + papan kelompok · COLOUR: putih, tinta, biru fisika, hijau toska untuk TP 2, cokelat guru */
+:root{color-scheme:light;--ink:#111418;--mute:#4b5563;--line:#d9dee7;--soft:#f4f7fc;--blue:#1d4ed8;--blueD:#0f2f6b;--blueL:#e7efff;--teal:#0f766e;--tealL:#e6f4f2;--brown:#7a4a21;--brownD:#3b2414;--tan:#f6eee4;--bad:#a32a12;--ok:#166534;--warn:#92400e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:400 1rem/1.55 "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.2;margin:0 0 .4em}
+h2{font-size:1.6rem}h3{font-size:1.15rem}
+button,input,select,textarea{font:inherit}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.bar.guru{background:var(--brownD)}
+.bar b{font-family:"Red Hat Display";font-size:1.15rem}.bar small{display:block;opacity:.8}
+.tbtn{background:transparent;border:1.5px solid #fff8;color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
+main{outline:none}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 60px}.narrow{max-width:760px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.guru .btn,.btn.br{background:var(--brown)}
+.btn.ghost{background:#fff;color:var(--blueD);border:2px solid var(--blue)}
+.guru .btn.ghost{color:var(--brownD);border-color:var(--brown)}
+.btn.danger{background:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
+label{font-weight:600}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;padding:11px 12px;border:1.5px solid #9aa4b2;border-radius:10px;background:#fff}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.note{color:var(--mute);font-size:.94rem}
+.warn{background:#fef3e2;border:1.5px solid #f2c98b;border-radius:12px;padding:12px 14px;color:#6b3a06}
+.info{background:var(--blueL);border-radius:12px;padding:12px 14px;color:var(--blueD)}
+.ok{background:#e8f6ec;border-radius:12px;padding:12px 14px;color:var(--ok)}
+.rolegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.rolecard{text-align:left;border:2px solid var(--line);border-radius:18px;padding:22px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.rolecard:hover{border-color:var(--blue)}.rolecard.guru:hover{border-color:var(--brown)}
+.rolecard .rt{font:800 1.6rem "Red Hat Display"}.rolecard ul{margin:0;padding-left:20px;color:var(--mute)}
+.rolecard .go{margin-top:auto;font-weight:700;color:var(--blue)}.rolecard.guru .go{color:var(--brown)}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.qh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.qn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800}
+.chip{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blueL);color:var(--blueD)}
+.chip.t2{background:var(--tealL);color:var(--teal)}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;font-weight:500}
+.opt input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blueL)}
+.opt b{flex:none;width:20px}
+.prog{position:sticky;top:68px;background:#fff;padding:10px 0;z-index:3;border-bottom:1px solid var(--line)}
+.pbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--blue)}
+.fb{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:10px 12px;margin-top:8px}
+.fb.good{background:#e8f6ec;color:var(--ok)}.fb.todo{background:#fef3e2;color:#6b3a06}
+.grp{border:2px solid var(--brown);border-radius:16px;padding:14px 16px;background:var(--tan)}
+.gnav{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);padding:10px 20px 0;max-width:1080px;margin:0 auto}
+.gt{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}
+.gt[aria-selected=true]{color:var(--brownD);border-color:var(--brown)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.kpi{background:var(--tan);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:800 1.7rem "Red Hat Display"}.kpi span{color:var(--mute);font-size:.92rem}
+.scroll{overflow-x:auto}
+table.rek{border-collapse:collapse;width:100%;margin-top:12px;font-size:.93rem}
+table.rek th,table.rek td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.rek th{background:var(--soft)}table.rek td.n,table.rek th.n{text-align:center}
+.badge{display:inline-block;font-size:.8rem;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.k-siap{background:#dcfce7;color:var(--ok)}.k-cukup{background:var(--blueL);color:var(--blueD)}.k-perlu{background:#fde8e3;color:var(--bad)}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.gcard{border:2px solid var(--line);border-radius:16px;padding:14px}.gcard h3{display:flex;justify-content:space-between;align-items:center}
+.mem{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.mem select{width:auto;padding:6px 8px;min-height:40px}
+.mem .who{font-weight:600}.mem .rl{font-size:.85rem;color:var(--mute)}
+.dlgwrap{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20;padding:16px}
+.dlg{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%}
+.sr{position:absolute;left:-9999px}
+@media (max-width:700px){.rolegrid{grid-template-columns:1fr}.prog{top:64px}}
+</style>
+</head>
+<body>
+<template id="ui">
+<header class="bar" id="bar"><div><b>Asesmen Diagnostik TP 3</b><small>Prasyarat TP 1 dan TP 2 · Fisika XII</small></div><div class="row" style="margin:0"><button class="tbtn" id="roleBtn" data-act="roleBtn" hidden>Ganti peran</button></div></header>
+<main id="view" tabindex="-1"></main>
+<div class="sr" id="live" aria-live="polite"></div>
+<div class="dlgwrap" id="dlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="row"><button class="btn ghost" data-act="dlgNo">Batal</button><button class="btn" id="dlgYes" data-act="dlgYes">Ya</button></div></div></div>
+</template>
+<div id="root"></div>
+<script type="application/json" id="qb">{"v":1,"faraday":["D6","D7"],"items":[{"id":"D1","tp":1,"kartu":1,"ind":"Arah medan magnet kawat berarus","stem":"Sebuah kawat lurus panjang dipasang tegak (vertikal) dan dialiri arus listrik ke atas. Jika dilihat dari atas, garis-garis medan magnet di sekitar kawat berbentuk ....","opts":["garis lurus sejajar kawat yang mengarah ke atas","lingkaran-lingkaran yang berpusat pada kawat dengan arah searah putaran jarum jam","garis lurus yang menjauhi kawat ke segala arah","lingkaran-lingkaran yang berpusat pada kawat dengan arah berlawanan putaran jarum jam","garis lurus yang menuju kawat dari segala arah"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali arah medan magnet di sekitar kawat berarus dengan kaidah tangan kanan (Kartu Penguatan 1)."},{"id":"D2","tp":1,"kartu":2,"ind":"Besar medan magnet kawat lurus","stem":"Sebuah kawat lurus panjang dialiri arus 10 A. Jika μ₀ = 4π × 10⁻⁷ Wb/(A·m), besar induksi magnetik di titik yang berjarak 5 cm dari kawat adalah ....","opts":["2 × 10⁻⁵ T","8 × 10⁻⁵ T","4 × 10⁻⁵ T","4 × 10⁻⁶ T","4 × 10⁻⁷ T"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali cara menghitung besar medan magnet di sekitar kawat lurus, termasuk mengubah cm ke m (Kartu Penguatan 2)."},{"id":"D3","tp":1,"kartu":3,"ind":"Syarat gaya magnetik nol","stem":"Sepotong kawat berarus berada di dalam medan magnet homogen. Gaya magnetik pada kawat bernilai nol jika ....","opts":["arah arus sejajar arah medan magnet","arah arus tegak lurus arah medan magnet","kuat arus pada kawat diperbesar","kawat diperpanjang","kuat medan magnet diperbesar"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali pengaruh sudut antara arah arus dan arah medan terhadap gaya magnetik (Kartu Penguatan 3)."},{"id":"D4","tp":1,"kartu":3,"ind":"Besar gaya magnetik","stem":"Kawat sepanjang 0,5 m dialiri arus 4 A dan diletakkan tegak lurus medan magnet homogen 0,2 T. Besar gaya magnetik pada kawat adalah ....","opts":["1,6 N","0,4 N","0,1 N","4 N","0,04 N"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali cara menghitung gaya magnetik pada kawat berarus, F = B·I·L·sin θ (Kartu Penguatan 3)."},{"id":"D5","tp":2,"kartu":4,"ind":"Perubahan fluks magnetik","stem":"Sebuah kumparan persegi berada di dalam medan magnet homogen B. Fluks magnetik yang menembus kumparan akan berubah jika dilakukan tindakan berikut, KECUALI ....","opts":["memutar kumparan pada sumbu yang tegak lurus arah medan magnet","memperbesar kuat medan magnet","menggeser kumparan sejajar di dalam medan magnet homogen tanpa memutarnya","memperkecil luas kumparan","menarik kumparan keluar dari daerah medan magnet"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali besaran yang menentukan fluks magnetik, Φ = B·A·cos θ (Kartu Penguatan 4)."},{"id":"D6","tp":2,"kartu":5,"ind":"Syarat GGL induksi (Faraday)","stem":"Sebuah magnet batang diletakkan diam di dalam kumparan yang terhubung ke galvanometer. Penunjukan jarum galvanometer adalah ....","opts":["menyimpang tetap ke kanan karena ada medan magnet di dalam kumparan","menunjuk nol karena tidak ada perubahan fluks magnetik","bergerak bolak-balik terus-menerus","menyimpang sebanding dengan jumlah lilitan kumparan","menyimpang makin besar jika magnetnya makin kuat"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali syarat timbulnya GGL induksi: fluks harus berubah (Kartu Penguatan 5)."},{"id":"D7","tp":2,"kartu":5,"ind":"Menghitung GGL induksi (Faraday)","stem":"Fluks magnetik yang menembus sebuah kumparan 100 lilitan berubah dari 0,02 Wb menjadi 0,05 Wb dalam waktu 0,1 s. Besar GGL induksi rata-rata yang timbul adalah ....","opts":["0,3 V","3 V","50 V","30 V","70 V"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali cara menghitung GGL induksi dengan hukum Faraday, memakai perubahan fluks (Kartu Penguatan 5)."},{"id":"D8","tp":2,"kartu":6,"ind":"Hukum Lenz","stem":"Kutub utara (U) magnet batang digerakkan mendekati salah satu ujung kumparan. Ujung-ujung kawat kumparan dihubungkan sehingga membentuk rangkaian tertutup. Berdasarkan hukum Lenz, ujung kumparan yang didekati magnet akan menjadi ....","opts":["kutub selatan sehingga magnet tertarik masuk ke kumparan","kutub selatan karena medan induksi selalu searah dengan medan magnet batang","tidak berkutub karena kumparan tidak dihubungkan ke baterai","kutub utara hanya jika magnet berhenti bergerak","kutub utara sehingga menolak magnet dan menentang pertambahan fluks"],"fb":"Jawabanmu masih kurang tepat. Pelajari kembali hukum Lenz: arah arus induksi selalu melawan perubahan fluks (Kartu Penguatan 6)."}]}</script>
+<script type="application/json" id="state">{"ver":1,"open":false,"rev":1,"pwDefault":true,"hint":"guru123","pw":{"salt":"B20jzDcg8j1u8JGqod9Kzw==","it":150000,"hash":"CFMzirWzi1V2XAcn1VBXRL6eZ/Gn5NXu5kXRElj5wLc="},"kek":{"salt":"xoHhbnq9J1USftjv5tLmEA==","it":150000},"bundle":{"iv":"gREwf1Vb+Q4BQ69g","ct":"wKgBo0nDsnGyWN03Q+GDyRG9euTgxegdtAcSnoTFAs7aaUwvLyxflm1o3sxjp3G1sNl5JBsP2imSPFepWlBMDEb1j1bpIxGtau7RGZShP2PPRFAlBfrYfsw="},"done":[],"res":{}}</script>
+<script id="app">
+{
+/* ================= dasar ================= */
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const QB=JSON.parse($("#qb").textContent);
+const STATE=(()=>{let s;try{s=JSON.parse($("#state").textContent)}catch(e){s={}}s.done=s.done||[];s.res=s.res||{};s.rev=s.rev||1;return s})();
+const ITEMS=QB.items,IDS=ITEMS.map(i=>i.id);
+const say=m=>{const l=$("#live");if(l){l.textContent="";setTimeout(()=>l.textContent=m,30)}};
+
+/* ================= kripto & kode ================= */
+const b64=buf=>{const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const b64u=by=>b64(by).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return unb64(t)};
+const h32=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16)};
+const hex=u=>Array.from(u).map(x=>x.toString(16).padStart(2,"0")).join("");
+const cryptoOK=()=>!!(window.crypto&&crypto.subtle&&crypto.getRandomValues);
+async function pbkdf(pass,salt,it){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);return crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(salt),iterations:it,hash:"SHA-256"},k,256)}
+const aesKey=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);
+async function aesEnc(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
+async function aesDec(key,box){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(box.iv)},key,unb64(box.ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function sha(str){return new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)))}
+const CODE_RE=/TP3D-[zj]-[A-Za-z0-9_-]+-[0-9a-f]+/g;
+async function encode(o){const js=JSON.stringify(o);let by=new TextEncoder().encode(js),z="j";if(window.CompressionStream){try{const st=new Blob([by]).stream().pipeThrough(new CompressionStream("deflate-raw"));by=new Uint8Array(await new Response(st).arrayBuffer());z="z"}catch(e){by=new TextEncoder().encode(js);z="j"}}return "TP3D-"+z+"-"+b64u(by)+"-"+h32(js)}
+async function decode(code){const m=/^TP3D-([zj])-([A-Za-z0-9_-]+)-([0-9a-f]+)$/.exec(code);if(!m)throw new Error("format");let by=unb64u(m[2]);if(m[1]==="z"){const st=new Blob([by]).stream().pipeThrough(new DecompressionStream("deflate-raw"));by=new Uint8Array(await new Response(st).arrayBuffer())}
+  const js=new TextDecoder().decode(by);if(h32(js)!==m[3])throw new Error("rusak");const o=JSON.parse(js);
+  if(!o||o.v!==1||!o.ans||typeof o.ans!=="object"||!o.n)throw new Error("isi");
+  for(const k of Object.keys(o.ans)){if(!IDS.includes(k)||!/^[A-E]$/.test(o.ans[k]))throw new Error("isi")}
+  ["n","k","a"].forEach(k=>{o[k]=String(o[k]||"").slice(0,60)});return o}
+const norm=s=>String(s||"").toLowerCase().replace(/[\s\-_.]/g,"");
+const stuKey=o=>norm(o.k)+"#"+String(o.a||"").trim().replace(/^0+/,"");
+const subId=o=>"d:"+h32(JSON.stringify([o.n,o.k,o.a,o.s,o.e]));
+async function resId(code){return hex(await sha("id|"+code)).slice(0,32)}
+async function resKey(code){return aesKey(await sha("k|"+code))}
+async function idHashes(k,a,n){return [hex(await sha("diag|k:"+norm(k)+"#"+String(a).trim().replace(/^0+/,""))).slice(0,20),hex(await sha("diag|n:"+norm(k)+"|"+norm(n))).slice(0,20)]}
+
+/* ================= penyimpanan lokal ================= */
+const MEM={};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in MEM?MEM[k]:d):JSON.parse(v)}catch(e){return k in MEM?MEM[k]:d}},set(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}};
+let trial=false;
+const attKey=()=>trial?"tp3d_g_att":"tp3d_s_att",getAtt=()=>ls.get(attKey(),null),putAtt=a=>ls.set(attKey(),a);
+let G=ls.get("tp3d_guru",null)||{subs:{},groups:{},bk:0};G.subs=G.subs||{};G.groups=G.groups||{};
+const saveG=()=>ls.set("tp3d_guru",G);
+
+/* ================= penilaian (hanya guru, setelah kunci dibuka) ================= */
+let KEYS=null;
+function score(o){const ok={};let n=0,t1=0,t2=0;ITEMS.forEach(it=>{const r=o.ans[it.id]===KEYS[it.id];ok[it.id]=r;if(r){n++;if(it.tp===1)t1++;else t2++}});
+  const far=QB.faraday.every(id=>ok[id]);const cat=n>=7&&far?"Siap":n>=4?"Cukup siap":"Perlu penguatan";
+  const cards=[...new Set(ITEMS.filter(it=>!ok[it.id]).map(it=>it.kartu))].sort((a,b)=>a-b);
+  return {ok,n,t1,t2,pct:n/ITEMS.length,cat,cards,far}}
+const CATCLS={"Siap":"k-siap","Cukup siap":"k-cukup","Perlu penguatan":"k-perlu"};
+const real=()=>Object.values(G.subs).filter(o=>!o.g);
+function latest(){const M={};real().forEach(o=>{const k=stuKey(o);if(!M[k]||(o.e||0)<(M[k].e||0))M[k]=o});return Object.values(M).sort((a,b)=>norm(a.k).localeCompare(norm(b.k))||(+a.a||0)-(+b.a||0)||a.n.localeCompare(b.n))}
+const classes=()=>[...new Set(latest().map(o=>o.k.trim()))].sort((a,b)=>norm(a).localeCompare(norm(b)));
+
+/* ================= pembentukan kelompok (Lampiran bagian H) ================= */
+const ROLES5=["Ketua (tutor sebaya)","Operator simulasi","Pencatat data","Penghitung","Juru bicara"];
+function rolesFor(ids,tutor){const others=ids.filter(x=>x!==tutor);const r={};if(tutor)r[tutor]=ROLES5[0];
+  const n=ids.length,base=n>=5?ROLES5.slice(1):n===4?["Operator simulasi","Pencatat data","Penghitung"]:n===3?["Operator simulasi","Pencatat data dan penghitung"]:["Operator simulasi, pencatat, dan penghitung"];
+  others.forEach((id,i)=>r[id]=base[i]||"Anggota");if(tutor&&n===4)r[tutor]="Ketua (tutor sebaya) dan juru bicara";if(tutor&&n<=3)r[tutor]="Ketua (tutor sebaya) dan juru bicara";return r}
+function formGroups(kelas){const L=latest().filter(o=>norm(o.k)===norm(kelas)).map(o=>({o,s:score(o)}));const n=L.length;if(!n)return null;
+  const k=Math.max(1,Math.ceil(n/5));const byScore=(a,b)=>b.s.n-a.s.n||a.o.n.localeCompare(b.o.n);
+  const siap=L.filter(x=>x.s.cat==="Siap").sort(byScore),cukup=L.filter(x=>x.s.cat==="Cukup siap").sort(byScore),perlu=L.filter(x=>x.s.cat==="Perlu penguatan").sort(byScore);
+  const groups=Array.from({length:k},()=>({m:[],tutor:null,sum:0,perlu:0}));const used=new Set();
+  const pool=[...siap,...cukup,...perlu];let gi=0;for(const x of pool){if(gi>=k)break;groups[gi].m.push(x.o.id);groups[gi].tutor=x.o.id;groups[gi].sum+=x.s.n;if(x.s.cat==="Perlu penguatan")groups[gi].perlu++;used.add(x.o.id);gi++}
+  for(const x of perlu){if(used.has(x.o.id))continue;const g=[...groups].sort((a,b)=>a.perlu-b.perlu||a.m.length-b.m.length||groups.indexOf(a)-groups.indexOf(b))[0];g.m.push(x.o.id);g.sum+=x.s.n;g.perlu++;used.add(x.o.id)}
+  for(const x of [...siap,...cukup]){if(used.has(x.o.id))continue;const g=[...groups].sort((a,b)=>a.m.length-b.m.length||(a.sum/a.m.length)-(b.sum/b.m.length)||groups.indexOf(a)-groups.indexOf(b))[0];g.m.push(x.o.id);g.sum+=x.s.n;used.add(x.o.id)}
+  return {list:groups.map(g=>({m:g.m,tutor:g.tutor})),at:Date.now()}}
+function groupOf(id){for(const kls of Object.keys(G.groups)){const gs=G.groups[kls];if(!gs)continue;const i=gs.list.findIndex(g=>g.m.includes(id));if(i>=0)return {kls,i,g:gs.list[i]}}return null}
+
+/* ================= tampilan: peran ================= */
+let role=null,view="home",gtab="col",gKls="",isOwner=false,HOSTED=false,art=null,dl=null,accessKnown=false,dlgCb=null,lastFocus=null,fails=0,waitUntil=0,myRes=null,pendingMsg="";
+function vRole(){
+  if(role==="auth"){let b;if(!accessKnown)b='<p class="note">Memeriksa akses akun…</p>';else if(HOSTED&&!isOwner)b='<p class="warn">Mode guru hanya dapat dibuka oleh pemilik halaman ini di claude.ai. Jika kamu siswa, kembali lalu pilih <b>Saya siswa</b>.</p>';
+    else b='<form id="loginF" class="card"><label for="pwIn">Kata sandi guru</label><input type="password" id="pwIn" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="margin-top:8px"><label class="chk" style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:400"><input type="checkbox" id="pwShow" style="width:auto;margin:0"> Tampilkan kata sandi</label>'+(HOSTED&&isOwner&&STATE.hint?'<p class="note">Kata sandi awal: <b>'+esc(STATE.hint)+'</b> (huruf kecil semua, tanpa spasi). Petunjuk ini hanya terlihat oleh pemilik dan hilang setelah kata sandi diganti.</p>':'')+'<div class="row"><button class="btn br">Masuk mode guru</button></div><p id="loginSt" class="note" role="status"></p></form>';
+    return '<section class="wrap narrow"><h2>Masuk mode guru</h2>'+b+'<button class="link" data-act="roleBtn">← Kembali ke pilihan peran</button></section>'}
+  return '<section class="wrap"><h2>Asesmen Diagnostik Pengetahuan Prasyarat</h2><p>8 soal pilihan ganda tentang medan dan gaya magnetik pada kawat berarus (TP 1) serta fluks, hukum Faraday, dan hukum Lenz (TP 2). Pilih peranmu.</p><div class="rolegrid">'
+   +'<button class="rolecard" data-act="pickSiswa"><span class="rt">Saya siswa</span><ul><li>Kerjakan 8 soal sekitar 10 menit</li><li>Kirim kode jawaban ke guru</li><li>Lihat arahan belajar dan kelompokmu</li></ul><span class="go">Masuk sebagai siswa →</span></button>'
+   +'<button class="rolecard guru" data-act="pickGuru"><span class="rt">Saya guru</span><ul><li>Buka atau tutup tes</li><li>Kumpulkan kode, lihat kategori kesiapan</li><li>Bentuk kelompok heterogen otomatis</li></ul><span class="go">Perlu kata sandi →</span></button></div></section>'}
+
+/* ================= tampilan: siswa ================= */
+function vHome(){const a=getAtt();
+  if(a&&a.sub)return vDone();
+  if(!STATE.open&&!trial)return '<section class="wrap narrow"><h2>Asesmen diagnostik</h2><p class="info">Tes belum dibuka. Tunggu gurumu membukanya, lalu muat ulang halaman ini.</p><div class="row"><button class="btn ghost" data-act="restore">Sudah pernah mengerjakan? Buka hasil dengan kode</button></div></section>';
+  if(a&&a.n)return vExam();
+  const me=trial?{n:"Simulasi guru",k:"Guru",a:"0"}:ls.get("tp3d_me",{});
+  return '<section class="wrap narrow"><h2>Asesmen diagnostik'+(trial?' · simulasi guru':'')+'</h2><p>Tes ini memetakan pengetahuan prasyaratmu dan dipakai untuk membentuk kelompok. <b>Bukan untuk nilai rapor.</b> Kerjakan sendiri dengan jujur.</p>'
+   +'<form id="identF" class="card" novalidate style="display:grid;gap:12px;margin-top:14px"><label for="fn">Nama lengkap</label><input type="text" id="fn" maxlength="60" autocomplete="name" value="'+esc(me.n||"")+'"><div class="tiles" style="margin:0"><div><label for="fk">Kelas</label><input type="text" id="fk" maxlength="12" placeholder="contoh: XII-3" value="'+esc(me.k||"")+'" style="margin-top:6px"></div><div><label for="fa">No. absen</label><input type="text" id="fa" inputmode="numeric" maxlength="3" value="'+esc(me.a||"")+'" style="margin-top:6px"></div></div><p id="identErr" class="note" role="alert"></p><div><button class="btn">Mulai mengerjakan</button></div><p class="note">Tes hanya dapat dikerjakan satu kali.</p></form>'
+   +'<div class="row"><button class="link" data-act="restore">Sudah pernah mengerjakan? Buka hasil dengan kode</button></div></section>'}
+function vExam(){const a=getAtt(),done=IDS.filter(id=>a.ans[id]).length;
+  return '<div class="prog"><div class="wrap narrow" style="padding-top:0;padding-bottom:0"><b>'+esc(a.n)+'</b> · '+esc(a.k)+' · No. '+esc(a.a)+(trial?' · simulasi':'')+'<div id="progT" class="note">'+done+' dari '+IDS.length+' soal dijawab</div><div class="pbar" aria-hidden="true"><i id="progB" style="width:'+(100*done/IDS.length)+'%"></i></div></div></div>'
+   +'<section class="wrap narrow"><ol class="note" style="padding-left:20px"><li>Pilih satu jawaban yang paling tepat untuk setiap soal.</li><li>Jawabanmu tersimpan otomatis di perangkat ini.</li><li>Waktu yang disarankan ±10 menit.</li></ol>'
+   +ITEMS.map((it,i)=>'<fieldset class="q" style="margin-inline:0"><legend class="sr">Soal '+it.id+'</legend><div class="qh"><span class="qn">'+(i+1)+'</span><span class="chip'+(it.tp===2?' t2':'')+'">Prasyarat TP '+it.tp+'</span></div><p style="margin:0 0 6px">'+esc(it.stem)+'</p>'
+     +it.opts.map((o,j)=>{const L="ABCDE"[j];return '<label class="opt"><input type="radio" name="'+it.id+'" value="'+L+'" data-q="'+it.id+'"'+(a.ans[it.id]===L?' checked':'')+'><b>'+L+'.</b><span>'+esc(o)+'</span></label>'}).join("")+'</fieldset>').join("")
+   +'<div class="row"><button class="btn" data-act="submit">Kirim jawaban</button><span class="note">Setelah dikirim, jawaban tidak dapat diubah.</span></div></section>'}
+function vDone(){const a=getAtt(),r=myRes;
+  let h='<section class="wrap narrow"><h2>Jawaban sudah dikirim'+(trial?' (simulasi)':'')+'</h2>';
+  if(!r)h+='<p class="warn"><b>Langkah terakhir:</b> salin kode di bawah lalu kirim ke gurumu (misalnya lewat WhatsApp). Setelah guru memasukkan kode dan menerbitkan hasil, muat ulang halaman ini untuk melihat arahan belajar dan kelompokmu.</p>';
+  h+='<div class="card"><p style="margin-top:0"><b>'+esc(a.n)+'</b> · '+esc(a.k)+' · No. '+esc(a.a)+'</p><label for="codeBox">Kode jawaban</label><textarea id="codeBox" readonly rows="4" style="margin-top:6px">'+esc(a.code)+'</textarea><div class="row"><button class="btn ghost" data-act="copyCode">Salin kode</button>'+(dl?'<button class="btn ghost" data-act="dlCode">Unduh sebagai file</button>':'')+'</div><p id="codeMsg" class="note" role="status"></p></div>';
+  if(r){
+    if(r.group)h+='<div class="grp" style="margin-top:16px"><h3>Kelompok '+r.group.no+' · '+esc(r.group.kls)+'</h3><p style="margin:0 0 6px">Peranmu: <b>'+esc(r.group.role)+'</b></p><ul style="margin:0;padding-left:20px">'+r.group.members.map(m=>'<li>'+esc(m.n)+' — '+esc(m.role)+'</li>').join("")+'</ul></div>';
+    else h+='<p class="info" style="margin-top:16px">Kelompokmu belum diumumkan. Tunggu informasi dari guru.</p>';
+    h+='<h3 style="margin-top:20px">Arahan belajar</h3><p class="note">Bagian yang masih perlu dipelajari diberi arahan materi dan nomor Kartu Penguatan.</p>'
+     +ITEMS.map((it,i)=>{const good=r.fb[it.id];return '<div class="fb '+(good?'good':'todo')+'"><b style="flex:none">Soal '+(i+1)+'</b><span>'+(good?'Sudah tepat.':esc(it.fb))+'</span></div>'}).join("");
+    const t1=ITEMS.filter(it=>it.tp===1&&!r.fb[it.id]).length,t2=ITEMS.filter(it=>it.tp===2&&!r.fb[it.id]).length;
+    h+='<p style="margin-top:14px">'+(t1||t2?'Materi yang perlu dipelajari kembali: '+[t1?'TP 1 (medan dan gaya magnetik pada kawat berarus)':'',t2?'TP 2 (fluks, hukum Faraday, hukum Lenz)':''].filter(Boolean).join(' dan ')+'.':'Semua bagian sudah tepat. Kamu siap untuk materi TP 3!')+'</p>'}
+  h+='<div class="row"><button class="btn ghost" data-act="roleBtn">'+(trial?'Kembali ke panel guru':'Selesai')+'</button>'+(trial?'<button class="btn ghost" data-act="trialReset">Ulangi simulasi</button>':'')+'</div></section>';return h}
+function vRestore(){return '<section class="wrap narrow"><button class="link" data-act="home">← Kembali</button><h2>Buka hasil dengan kode jawaban</h2><p>Tempel kode jawaban yang dulu kamu kirim ke guru (diawali <b>TP3D-</b>). Membuka hasil tidak membuat tes dapat dikerjakan ulang.</p><div class="card"><label for="rsTxt">Kode jawaban</label><textarea id="rsTxt" rows="4" style="margin-top:6px"></textarea><div class="row"><button class="btn" data-act="restoreGo">Buka hasil</button></div><p id="rsSt" class="note" role="alert"></p></div></section>'}
+async function loadMyRes(){const a=getAtt();if(!a||!a.code)return null;try{const box=STATE.res[await resId(a.code)];if(!box)return null;return await aesDec(await resKey(a.code),box)}catch(e){return null}}
+
+/* ================= tampilan: guru ================= */
+const TABS=[["set","Pengaturan"],["col","Kumpulkan kode"],["hasil","Hasil & kategori"],["klp","Kelompok"],["exp","Ekspor & cadangan"]];
+function vGuru(){return '<nav class="gnav" role="tablist" aria-label="Menu guru">'+TABS.map(([k,l])=>'<button class="gt" role="tab" aria-selected="'+(gtab===k)+'" data-act="gtab" data-v="'+k+'">'+l+(k==="col"?' ('+latest().length+')':'')+'</button>').join("")+'</nav><div class="wrap">'+({set:vSet,col:vCol,hasil:vHasil,klp:vKlp,exp:vExp}[gtab])()+'</div>'}
+function vSet(){return '<h2>Pengaturan</h2><div class="card"><p style="margin-top:0"><b>Status tes:</b> '+(STATE.open?'<span class="badge k-siap">Terbuka untuk siswa</span>':'<span class="badge k-perlu">Tertutup</span>')+'</p><div class="row"><button class="btn" data-act="toggleOpen">'+(STATE.open?'Tutup tes':'Buka tes untuk siswa')+'</button><button class="btn ghost" data-act="trial">Coba sebagai siswa (simulasi)</button></div><p id="setSt" class="note" role="status">'+esc(pendingMsg)+'</p></div>'
+  +(STATE.pwDefault?'<p class="warn" style="margin-top:14px">Kata sandi guru masih bawaan. <b>Ganti sebelum membagikan halaman ke siswa</b>, karena kunci jawaban di halaman dikunci dengan kata sandi ini.</p>':'')
+  +'<details class="card" style="margin-top:14px"'+(STATE.pwDefault?' open':'')+'><summary><b>Ganti kata sandi guru</b></summary><form id="pwF" style="display:grid;gap:10px;margin-top:10px"><label for="pw1">Kata sandi baru (minimal 8 karakter)</label><input type="password" id="pw1" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><label for="pw2">Ulangi kata sandi baru</label><input type="password" id="pw2" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><div><button class="btn">Simpan kata sandi</button></div><p id="pwSt" class="note" role="status"></p></form></details>'
+  +'<div class="card" style="margin-top:14px"><h3>Alur pemakaian di kelas</h3><ol style="margin:0;padding-left:20px"><li>Tekan <b>Buka tes</b> di awal Pertemuan 1, lalu bagikan tautan halaman ke siswa.</li><li>Siswa mengerjakan ±10 menit dan mengirim kode jawaban.</li><li>Tempel semua kode di tab <b>Kumpulkan kode</b> (bisa sambil siswa mengerjakan pretest).</li><li>Lihat kategori di tab <b>Hasil &amp; kategori</b>, lalu buka tab <b>Kelompok</b> dan tekan <b>Bentuk kelompok otomatis</b> untuk setiap kelas. Pindahkan siswa bila perlu.</li><li>Tekan <b>Terbitkan hasil &amp; kelompok</b>. Siswa memuat ulang halaman untuk melihat arahan belajar dan kelompoknya.</li><li>Berikan Kartu Penguatan sesuai kolom kartu di tab Hasil.</li></ol></div>'+(HOSTED?'':'<div class="card"><b>Dibuka dari luar claude.ai (misalnya GitHub Pages)</b><p class="note">Halaman statis tidak bisa menyimpan perubahan sendiri. Setiap kali kamu menekan <b>Buka/Tutup tes</b>, <b>Simpan kata sandi baru</b>, atau <b>Terbitkan hasil &amp; kelompok</b>, web mengunduh file <b>index.html</b> baru. Unggah file itu ke repositori GitHub untuk menggantikan index.html lama, lalu tunggu 1–2 menit. Data kode siswa yang kamu tempel tetap tersimpan di peramban perangkat ini.</p></div>')}
+function vCol(){return '<h2>Kumpulkan kode jawaban</h2><p>Tempel semua kode sekaligus (misalnya salinan dari grup WhatsApp). Halaman ini hanya menghitung siswa yang kodenya sudah dimasukkan.</p><div class="card"><label for="impTxt">Kode jawaban (diawali TP3D-)</label><textarea id="impTxt" rows="6" style="margin-top:6px"></textarea><div class="row"><button class="btn" data-act="import">Masukkan kode</button><button class="btn ghost" data-act="publish">Terbitkan hasil &amp; kelompok</button></div><p id="impSt" class="note" role="status">'+esc(pendingMsg)+'</p></div>'
+  +'<div class="tiles">'+classes().map(k=>{const L=latest().filter(o=>norm(o.k)===norm(k));return '<div class="kpi"><b>'+L.length+'</b><span>siswa '+esc(k)+' sudah mengirim</span><div class="note">'+L.map(o=>esc(o.a)+'. '+esc(o.n)).join(", ")+'</div></div>'}).join("")+'</div>'
+  +(Object.values(G.subs).some(o=>o.g)?'<p class="note" style="margin-top:12px">Ada jawaban simulasi guru; disimpan terpisah dan tidak ikut kategori maupun kelompok. <button class="link" data-act="delSims">Hapus simulasi</button></p>':'')}
+function vHasil(){const L=latest();if(!L.length)return '<h2>Hasil & kategori</h2><p class="note">Belum ada kode yang dimasukkan.</p>';
+  const R=L.map(o=>({o,s:score(o)})),cnt={"Siap":0,"Cukup siap":0,"Perlu penguatan":0};R.forEach(x=>cnt[x.s.cat]++);
+  const per=ITEMS.map(it=>R.filter(x=>x.s.ok[it.id]).length);
+  return '<h2>Hasil & kategori kesiapan</h2><p class="note">Kategori: <b>Siap</b> = 7–8 tepat dan soal hukum Faraday (D6, D7) tepat; <b>Cukup siap</b> = 4–6 tepat, atau 7–8 tetapi D6/D7 belum tepat; <b>Perlu penguatan</b> = 0–3 tepat. Kategori hanya bahan pertimbangan guru, bukan syarat mengikuti pembelajaran, dan tidak ditampilkan kepada siswa.</p>'
+   +'<div class="tiles"><div class="kpi"><b>'+L.length+'</b><span>siswa</span></div>'+Object.keys(cnt).map(k=>'<div class="kpi"><b>'+cnt[k]+'</b><span>'+k+'</span></div>').join("")+'</div>'
+   +'<div class="card" style="margin-top:14px"><h3>Ketepatan per soal</h3><div class="scroll"><table class="rek"><tr><th>Soal</th>'+ITEMS.map((it,i)=>'<th class="n">'+it.id+'</th>').join("")+'</tr><tr><th>Indikator</th>'+ITEMS.map(it=>'<td class="n" style="font-size:.8rem">'+esc(it.ind)+'</td>').join("")+'</tr><tr><th>Siswa tepat</th>'+per.map(p=>'<td class="n"><b>'+p+'</b>/'+L.length+'</td>').join("")+'</tr></table></div></div>'
+   +'<div class="scroll"><table class="rek"><thead><tr><th>Nama</th><th>Kelas</th><th class="n">Absen</th><th class="n">Tepat</th><th class="n">TP 1</th><th class="n">TP 2</th><th>Kategori</th><th>Soal belum tepat</th><th>Kartu Penguatan</th><th>Kelompok</th></tr></thead><tbody>'
+   +R.map(x=>{const g=groupOf(x.o.id);return '<tr><td>'+esc(x.o.n)+'</td><td>'+esc(x.o.k)+'</td><td class="n">'+esc(x.o.a)+'</td><td class="n">'+x.s.n+'/8</td><td class="n">'+x.s.t1+'/4</td><td class="n">'+x.s.t2+'/4</td><td><span class="badge '+CATCLS[x.s.cat]+'">'+x.s.cat+'</span></td><td>'+(ITEMS.filter(it=>!x.s.ok[it.id]).map(it=>it.id).join(", ")||"—")+'</td><td>'+(x.s.cards.length?x.s.cards.map(c=>"Kartu "+c).join(", "):"—")+'</td><td>'+(g?"Kelompok "+(g.i+1):"—")+'</td></tr>'}).join("")+'</tbody></table></div>'}
+function vKlp(){const K=classes();if(!K.length)return '<h2>Kelompok</h2><p class="note">Belum ada kode yang dimasukkan.</p>';
+  if(!gKls||!K.some(k=>norm(k)===norm(gKls)))gKls=K[0];const gs=G.groups[gKls];
+  const L=latest().filter(o=>norm(o.k)===norm(gKls)),byId={};L.forEach(o=>byId[o.id]={o,s:score(o)});
+  let h='<h2>Kelompok heterogen</h2><div class="row"><label for="klsSel" style="margin:0">Kelas</label><select id="klsSel" style="width:auto">'+K.map(k=>'<option'+(k===gKls?' selected':'')+'>'+esc(k)+'</option>').join("")+'</select><button class="btn" data-act="formG">'+(gs?'Bentuk ulang otomatis':'Bentuk kelompok otomatis')+'</button>'+(gs?'<button class="btn ghost" data-act="publish">Terbitkan hasil &amp; kelompok</button>':'')+'</div>'
+   +'<p class="note">Aturan: '+L.length+' siswa → '+Math.max(1,Math.ceil(L.length/5))+' kelompok berisi 4–5 siswa; setiap kelompok punya satu tutor (kategori Siap, atau Cukup siap dengan skor tertinggi bila Siap kurang); siswa Perlu penguatan disebar merata; sisanya mengisi kelompok terkecil dengan rata-rata skor terendah. Kategori hanya terlihat oleh guru.</p><p id="klpSt" class="note" role="status">'+esc(pendingMsg)+'</p>';
+  if(!gs)return h+'<p class="info">Kelompok untuk kelas ini belum dibentuk.</p>';
+  const missing=L.filter(o=>!gs.list.some(g=>g.m.includes(o.id)));
+  if(missing.length)h+='<p class="warn">'+missing.length+' siswa yang kodenya baru masuk belum punya kelompok: '+missing.map(o=>esc(o.n)).join(", ")+'. Tekan <b>Bentuk ulang otomatis</b> atau pindahkan secara manual.</p>';
+  h+='<div class="groups">'+gs.list.map((g,gi)=>{const R=rolesFor(g.m,g.tutor),avg=g.m.length?g.m.reduce((a,id)=>a+(byId[id]?byId[id].s.n:0),0)/g.m.length:0;
+    return '<div class="gcard"><h3><span>Kelompok '+(gi+1)+'</span><span class="note" style="font-weight:600">'+g.m.length+' siswa · rata-rata '+avg.toFixed(1)+'/8</span></h3>'+g.m.map(id=>{const x=byId[id];if(!x)return '';return '<div class="mem"><div><div class="who">'+esc(x.o.n)+' <span class="badge '+CATCLS[x.s.cat]+'">'+x.s.cat+'</span></div><div class="rl">'+esc(R[id])+(x.s.cards.length?' · Kartu '+x.s.cards.join(", "):'')+'</div></div><select aria-label="Pindahkan '+esc(x.o.n)+'" data-move="'+id+'">'+gs.list.map((_,j)=>'<option value="'+j+'"'+(j===gi?' selected':'')+'>Kel. '+(j+1)+'</option>').join("")+'</select></div>'}).join("")
+     +(g.m.length?'<div class="row" style="margin-top:6px"><label class="note" style="font-weight:600" for="tut'+gi+'">Tutor</label><select id="tut'+gi+'" data-tutor="'+gi+'" style="width:auto">'+g.m.map(id=>'<option value="'+id+'"'+(id===g.tutor?' selected':'')+'>'+esc(byId[id]?byId[id].o.n:id)+'</option>').join("")+'</select></div>':'<p class="note">Kosong</p>')+'</div>'}).join("")+'</div>'
+   +'<div class="row"><button class="btn ghost" data-act="addG">Tambah kelompok kosong</button></div>';
+  return h}
+function vExp(){return '<h2>Ekspor & cadangan</h2><div class="card"><h3>Unduh rekap</h3><p>File Excel berisi dua sheet: <b>Rekap Diagnostik</b> (skor, kategori, soal belum tepat, Kartu Penguatan) dan <b>Kelompok</b> (anggota dan peran). Jawaban simulasi tidak ikut.</p><div class="row"><button class="btn" data-act="xlsx">Unduh Excel (.xlsx)</button><button class="btn ghost" data-act="copyG">Salin daftar kelompok</button></div><p id="expSt" class="note" role="status"></p><textarea id="outBox" rows="4" readonly hidden></textarea></div>'
+  +'<div class="card" style="margin-top:14px"><h3>Cadangan data</h3><p><b>Penting:</b> kode, skor, dan kelompok tersimpan <b>hanya di peramban perangkat ini</b> (tidak ada server pusat). Unduh cadangan setelah memasukkan kode atau mengubah kelompok.</p><div class="row"><button class="btn" data-act="bkDl">Unduh cadangan (.json)</button><label class="btn ghost" style="display:inline-flex;align-items:center">Pulihkan dari file<input type="file" id="bkFile" accept=".json,application/json" style="display:none"></label><button class="btn danger" data-act="wipe">Hapus semua data</button></div><p id="bkSt" class="note" role="status"></p></div>'}
+
+/* ================= ekspor ================= */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  files.forEach(f=>{const name=enc.encode(f.name),data=typeof f.data==="string"?enc.encode(f.data):f.data,crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),name,data);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length});
+  const cdLen=cd.reduce((a,u)=>a+u.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdLen,true);e.setUint32(16,off,true);
+  const all=[...parts,...cd,new Uint8Array(e.buffer)],out=new Uint8Array(all.reduce((a,u)=>a+u.length,0));let p=0;all.forEach(u=>{out.set(u,p);p+=u.length});return out}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+const colL=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+// sel: null (kosong) | string | number | {v, f:"pct"|"n2"|"int"|"wrap"}
+function xlsx(sheets){const ST={hdr:1,n2:2,pct:3,int:4,wrap:5};
+  const sx=sh=>{const rows=sh.rows.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((c,ci)=>{if(c==null||c==="")return "";const ref=colL(ci)+(ri+1);let v=c,f=null;if(typeof c==="object"){v=c.v;f=c.f}if(v==null||v==="")return "";const s=ri===0?ST.hdr:f?ST[f]:0;
+      if(typeof v==="number"&&isFinite(v))return '<c r="'+ref+'"'+(s?' s="'+s+'"':'')+'><v>'+v+'</v></c>';return '<c r="'+ref+'" t="inlineStr"'+(s?' s="'+s+'"':'')+'><is><t xml:space="preserve">'+xe(v)+'</t></is></c>'}).join("")+'</row>').join("");
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+sh.cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>'+rows+'</sheetData>'+(sh.rows.length>1?'<autoFilter ref="A1:'+colL(sh.cols.length-1)+sh.rows.length+'"/>':'')+'</worksheet>'};
+  const files=[{name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'},
+   {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+   {name:"xl/workbook.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xe(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets>'+'<definedNames>'+sheets.map((s,i)=>s.rows.length>1?'<definedName name="_xlnm._FilterDatabase" localSheetId="'+i+'" hidden="1">\''+xe(s.name)+'\'!$A$1:$'+colL(s.cols.length-1)+'$'+s.rows.length+'</definedName>':'').join("")+'</definedNames></workbook>'},
+   {name:"xl/_rels/workbook.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+   {name:"xl/styles.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF6EEE4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}];
+  sheets.forEach((s,i)=>files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:sx(s)}));return zip(files)}
+const P_=v=>v==null||isNaN(v)?null:{v:Math.round(v*10000)/10000,f:"pct"},N2=v=>v==null||isNaN(v)?null:{v:Math.round(v*100)/100,f:"n2"},I_=v=>v==null?null:{v,f:"int"},Wr=v=>v==null?null:{v:String(v),f:"wrap"};
+async function copyText(t,msgEl){try{await navigator.clipboard.writeText(t);msgEl.textContent="Tersalin. Tempel di aplikasi tujuan.";return true}catch(e){const b=$("#outBox")||$("#codeBox");if(b){if(b.id==="outBox"){b.value=t;b.hidden=false}b.focus();b.select()}msgEl.textContent="Penyalinan otomatis ditolak peramban. Teks sudah ditandai; tekan Ctrl+C atau tahan lalu pilih Salin.";return false}}
+function aDown(name,data){const blob=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function saveFile(name,data,msgEl){if(!dl){if(HOSTED){msgEl.textContent="Unduhan tidak tersedia di tampilan ini.";return false}try{aDown(name,data);msgEl.textContent="File diunduh: "+name;return true}catch(e){msgEl.textContent="Unduhan tidak berhasil. Gunakan tombol salin.";return false}}try{await dl.save({filename:name,data});msgEl.textContent="File disiapkan: "+name;return true}catch(e){const c=e&&e.code;msgEl.textContent=c==="declined"?"Unduhan dibatalkan.":c==="rate_limited"?"Tunggu sebentar lalu coba lagi.":"Unduhan tidak berhasil. Gunakan tombol salin.";return false}}
+
+function sheets(){const L=latest(),s1={name:"Rekap Diagnostik",cols:[26,10,8,8,10,8,8,16,22,18,12,26],rows:[["Nama","Kelas","No. absen","Tepat (dari 8)","Persentase","TP 1 (dari 4)","TP 2 (dari 4)","Kategori","Soal belum tepat","Kartu Penguatan","Kelompok","Peran"]]};
+  L.forEach(o=>{const s=score(o),g=groupOf(o.id),R=g?rolesFor(g.g.m,g.g.tutor):{};s1.rows.push([o.n,o.k,o.a,I_(s.n),P_(s.pct),I_(s.t1),I_(s.t2),s.cat,ITEMS.filter(it=>!s.ok[it.id]).map(it=>it.id).join(", ")||null,s.cards.map(c=>"Kartu "+c).join(", ")||null,g?I_(g.i+1):null,g?R[o.id]:null])});
+  const s2={name:"Kelompok",cols:[10,10,26,10,30],rows:[["Kelas","Kelompok","Nama","No. absen","Peran"]]};
+  Object.keys(G.groups).forEach(k=>{const gs=G.groups[k];if(!gs)return;gs.list.forEach((g,i)=>{const R=rolesFor(g.m,g.tutor);g.m.forEach(id=>{const o=G.subs[id];if(o)s2.rows.push([k,I_(i+1),o.n,o.a,R[id]])})})});
+  return [s1,s2]}
+function groupText(){let t="";Object.keys(G.groups).forEach(k=>{const gs=G.groups[k];if(!gs)return;t+="Kelompok "+k+"\n";gs.list.forEach((g,i)=>{const R=rolesFor(g.m,g.tutor);t+="Kelompok "+(i+1)+": "+g.m.map(id=>G.subs[id]?G.subs[id].n+" ("+R[id]+")":"").filter(Boolean).join(", ")+"\n"});t+="\n"});return t.trim()}
+
+/* ================= simpan & terbitkan (halaman menerbitkan dirinya sendiri; hanya pemilik) ================= */
+function buildDoc(state){const css=$("#css").textContent,ui=$("#ui").innerHTML,js=$("#app").textContent,qb=$("#qb").textContent,json=JSON.stringify(state).replace(/</g,"\\u003c");
+  return '<!DOCTYPE html>\n<html lang="id">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Asesmen Diagnostik TP 3 — Prasyarat TP 1 dan TP 2</title>\n'+$('meta[name="claude:search"]').outerHTML+'\n<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">\n<style id="css">'+css+'</style>\n</head>\n<body>\n<template id="ui">'+ui+'</template>\n<div id="root"></div>\n<script type="application/json" id="qb">'+qb+'<\/script>\n<script type="application/json" id="state">'+json+'<\/script>\n<script id="app">'+js+'<\/script>\n</body>\n</html>\n'}
+async function save(state,el,ok){if(!art){if(HOSTED){el.textContent="Penyimpanan bersama tidak tersedia di tampilan ini. Buka dari claude.ai dengan akun pemilik.";return false}try{aDown("index.html",new Blob([buildDoc(state)],{type:"text/html"}));Object.assign(STATE,state);pendingMsg=ok+" File index.html baru sudah diunduh. Unggah ke repositori GitHub untuk menggantikan index.html lama (Add file → Upload files → Commit). Siswa melihat perubahan ini 1–2 menit setelah GitHub Pages diperbarui.";render();return true}catch(e){el.textContent="Gagal menyiapkan file. Coba lagi.";return false}}el.textContent="Menyimpan…";try{const r=await art.publish(buildDoc(state));if(r&&r.ok===false)throw r;Object.assign(STATE,state);pendingMsg=ok;render();return true}catch(e){const c=String((e&&(e.code||e.error||e.message||e.name))||"");el.textContent=/conflict/i.test(c)?"Halaman baru saja berubah. Muat ulang lalu coba lagi.":/not_granted|not_writer/i.test(c)?"Akun ini tidak punya izin menyimpan.":"Gagal menyimpan. Coba lagi.";return false}}
+const snap=()=>JSON.parse(JSON.stringify(Object.assign({},STATE,{rev:(STATE.rev||1)+1})));
+async function buildPublic(){const res={},done=[];for(const o of latest()){if(!o.code)continue;const s=score(o),g=groupOf(o.id);let group=null;
+    if(g){const R=rolesFor(g.g.m,g.g.tutor);group={kls:g.kls,no:g.i+1,role:R[o.id],members:g.g.m.map(id=>G.subs[id]?{n:G.subs[id].n,role:R[id]}:null).filter(Boolean)}}
+    res[await resId(o.code)]=await aesEnc(await resKey(o.code),{fb:s.ok,group});for(const h of await idHashes(o.k,o.a,o.n))if(!done.includes(h))done.push(h)}
+  return {res,done}}
+
+/* ================= render & aksi ================= */
+function render(){const g=role==="guru";$("#bar").classList.toggle("guru",g);$("#roleBtn").hidden=role===null;
+  let h;if(role===null||role==="auth")h=vRole();else if(g&&!trial)h=vGuru();else h=view==="restore"?vRestore():vHome();
+  $("#view").innerHTML=h;document.body.classList.toggle("guru",g&&!trial);pendingMsg=""}
+function go(v){view=v;render();scrollTo(0,0);$("#view").focus({preventScroll:true})}
+function ask(title,text,yes,cb,danger){lastFocus=document.activeElement;$("#dlgT").textContent=title;$("#dlgP").textContent=text;const y=$("#dlgYes");y.textContent=yes;y.className="btn"+(danger?" danger":"");dlgCb=cb;$("#dlg").hidden=false;y.focus()}
+function closeDlg(){$("#dlg").hidden=true;dlgCb=null;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+function prog(){const a=getAtt();if(!a)return;const d=IDS.filter(id=>a.ans[id]).length;const t=$("#progT"),b=$("#progB");if(t)t.textContent=d+" dari "+IDS.length+" soal dijawab";if(b)b.style.width=(100*d/IDS.length)+"%"}
+const fname=s=>norm(s).replace(/[^a-z0-9]/g,"").slice(0,24)||"siswa";
+async function doImport(){const st=$("#impSt"),txt=($("#impTxt")||{}).value||"",codes=txt.match(CODE_RE)||[];if(!codes.length){st.textContent="Tidak ditemukan kode. Kode diawali TP3D-.";return}
+  let add=0,dup=0,bad=0,sim=0;for(const c of codes){try{const o=await decode(c);o.id=subId(o);o.code=c;if(G.subs[o.id])dup++;else{G.subs[o.id]=o;add++;if(o.g)sim++}}catch(e){bad++}}saveG();
+  pendingMsg=add+" kode baru masuk"+(sim?" ("+sim+" simulasi guru, disimpan terpisah)":"")+(dup?", "+dup+" sudah ada sebelumnya":"")+(bad?", "+bad+" kode rusak atau terpotong (minta siswa mengirim ulang)":"")+". Lanjutkan ke tab Kelompok.";render()}
+const ACT={
+ pickSiswa:()=>{role="siswa";trial=false;try{localStorage.setItem("tp3d_role","siswa")}catch(e){}loadMyRes().then(r=>{myRes=r;go("home")})},
+ pickGuru:()=>{role="auth";render()},
+ roleBtn:()=>{if(trial&&KEYS){trial=false;role="guru";gtab="set";go("guru");return}role=null;trial=false;KEYS=null;try{localStorage.removeItem("tp3d_role")}catch(e){}go("home")},
+ home:()=>go("home"),restore:()=>go("restore"),
+ restoreGo:async()=>{const st=$("#rsSt"),m=(($("#rsTxt")||{}).value||"").match(/TP3D-[zj]-[A-Za-z0-9_-]+-[0-9a-f]+/);if(!m){st.textContent="Kode tidak ditemukan. Kode diawali TP3D-.";return}
+   let o;try{o=await decode(m[0])}catch(e){st.textContent="Kode rusak atau terpotong. Salin ulang seluruh kode.";return}if(o.g){st.textContent="Ini kode simulasi guru.";return}
+   putAtt({n:o.n,k:o.k,a:o.a,s:o.s,e:o.e,ans:o.ans,sub:true,code:m[0]});myRes=await loadMyRes();go("home");say("Hasil berhasil dibuka.")},
+ submit:()=>{const a=getAtt(),left=IDS.filter(id=>!a.ans[id]).length;ask("Kirim jawaban?",(left?"Masih ada "+left+" soal yang belum dijawab. ":"Semua soal sudah dijawab. ")+"Setelah dikirim, jawaban tidak dapat diubah.","Kirim sekarang",async()=>{const a=getAtt();a.sub=true;a.e=Date.now();const o={v:1,n:a.n,k:a.k,a:a.a,s:a.s,e:a.e,ans:a.ans};if(trial)o.g=1;a.code=await encode(o);putAtt(a);if(!trial){const u=ls.get("tp3d_used",[]);for(const h of await idHashes(a.k,a.a,a.n))if(!u.includes(h))u.push(h);ls.set("tp3d_used",u)}myRes=null;go("home");say("Jawaban terkirim. Salin kode untuk gurumu.")})},
+ copyCode:()=>copyText(getAtt().code,$("#codeMsg")),
+ dlCode:()=>{const a=getAtt();saveFile("diagnostik-"+fname(a.k)+"-"+fname(a.a)+"-"+fname(a.n)+".txt","Kode jawaban asesmen diagnostik\nNama: "+a.n+"\nKelas: "+a.k+"\nNo. absen: "+a.a+"\n\n"+a.code+"\n",$("#codeMsg"))},
+ dlgNo:()=>closeDlg(),dlgYes:()=>{const c=dlgCb;closeDlg();if(c)c()},
+ gtab:b=>{gtab=b.dataset.v;render()},
+ trial:()=>{trial=true;ls.del("tp3d_g_att");go("home")},trialReset:()=>{ls.del("tp3d_g_att");go("home")},
+ toggleOpen:async b=>{b.disabled=true;const s=snap();s.open=!STATE.open;await save(s,$("#setSt"),s.open?"Tes dibuka untuk siswa.":"Tes ditutup.");b.disabled=false},
+ import:()=>doImport(),
+ delSims:()=>{Object.values(G.subs).filter(o=>o.g).forEach(o=>delete G.subs[o.id]);saveG();render()},
+ formG:()=>{const make=()=>{G.groups[gKls]=formGroups(gKls);saveG();pendingMsg="Kelompok "+gKls+" dibentuk otomatis. Periksa dan pindahkan siswa bila perlu, lalu terbitkan.";render()};if(G.groups[gKls])ask("Bentuk ulang kelompok?","Susunan kelompok "+gKls+" saat ini, termasuk pindahan manual, akan diganti.","Bentuk ulang",make,true);else make()},
+ addG:()=>{const gs=G.groups[gKls];if(gs){gs.list.push({m:[],tutor:null});saveG();render()}},
+ publish:async b=>{b.disabled=true;const el=$("#impSt")||$("#klpSt")||$("#setSt");el.textContent="Menyiapkan hasil…";const s=snap(),P=await buildPublic();s.res=P.res;s.done=P.done;await save(s,el,"Hasil dan kelompok diterbitkan untuk "+Object.keys(P.res).length+" siswa. Minta siswa memuat ulang halaman.");b.disabled=false},
+ xlsx:async()=>{const st=$("#expSt");if(!latest().length){st.textContent="Belum ada data untuk diekspor.";return}await saveFile("diagnostik-tp3.xlsx",new Blob([xlsx(sheets())]),st)},
+ copyG:()=>{const t=groupText();if(!t){$("#expSt").textContent="Kelompok belum dibentuk.";return}copyText(t,$("#expSt"))},
+ bkDl:async()=>{const ok=await saveFile("cadangan-diagnostik-tp3-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({tp3d:1,subs:G.subs,groups:G.groups}),$("#bkSt"));if(ok){G.bk=Date.now();saveG()}},
+ wipe:()=>ask("Hapus semua data?","Semua kode, skor, dan kelompok di perangkat ini akan dihapus. Unduh cadangan dulu jika masih diperlukan.","Hapus semua",()=>{G={subs:{},groups:{},bk:0};saveG();render()},true)};
+async function login(){const st=$("#loginSt"),now=Date.now();if(now<waitUntil){st.textContent="Tunggu "+Math.ceil((waitUntil-now)/1000)+" detik.";return}if(!cryptoOK()){st.textContent="Peramban ini tidak mendukung pemeriksaan kata sandi.";return}st.textContent="Memeriksa…";
+  const pass=$("#pwIn").value.trim(),rec=STATE.pw,h=b64(await pbkdf(pass,rec.salt,rec.it));if(h!==rec.hash){fails++;const w=Math.min(30000,1000*Math.pow(2,fails-1));waitUntil=Date.now()+w;$("#pwIn").value="";st.textContent="Kata sandi salah.";return}
+  try{const raw=await pbkdf(pass,STATE.kek.salt,STATE.kek.it);KEYS=await aesDec(await aesKey(raw),STATE.bundle)}catch(e){st.textContent="Kunci jawaban tidak dapat dibuka.";return}fails=0;role="guru";trial=false;gtab="set";go("guru")}
+async function changePw(){const st=$("#pwSt"),a=$("#pw1").value.trim(),b=$("#pw2").value.trim();if(a.length<8){st.textContent="Kata sandi minimal 8 karakter.";return}if(a!==b){st.textContent="Kedua kata sandi tidak sama.";return}st.textContent="Menyiapkan…";
+  const s=snap(),salt=b64(crypto.getRandomValues(new Uint8Array(16))),it=150000;s.pw={salt,it,hash:b64(await pbkdf(a,salt,it))};const ks=b64(crypto.getRandomValues(new Uint8Array(16)));s.kek={salt:ks,it};s.bundle=await aesEnc(await aesKey(await pbkdf(a,ks,it)),KEYS);s.pwDefault=false;delete s.hint;
+  await save(s,st,"Kata sandi baru tersimpan.")}
+
+function start(){
+  $("#root").appendChild($("#ui").content.cloneNode(true));
+  let r=null;try{r=localStorage.getItem("tp3d_role")}catch(e){}role=r==="siswa"?"siswa":null;
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
+  document.addEventListener("change",async e=>{const t=e.target;
+    if(t.dataset.q){const a=getAtt();if(!a||a.sub)return;a.ans[t.dataset.q]=t.value;putAtt(a);prog();return}
+    if(t.id==="pwShow"){const x=$("#pwIn");if(x)x.type=t.checked?"text":"password";return}
+    if(t.id==="klsSel"){gKls=t.value;render();return}
+    if(t.dataset.move){const gs=G.groups[gKls],id=t.dataset.move,to=+t.value;gs.list.forEach(g=>{g.m=g.m.filter(x=>x!==id);if(g.tutor===id)g.tutor=g.m[0]||null});gs.list[to].m.push(id);if(!gs.list[to].tutor)gs.list[to].tutor=id;saveG();render();return}
+    if(t.dataset.tutor){const gs=G.groups[gKls];gs.list[+t.dataset.tutor].tutor=t.value;saveG();render();return}
+    if(t.id==="bkFile"&&t.files[0]){const st=$("#bkSt");try{const d=JSON.parse(await t.files[0].text());if(!d||!d.tp3d)throw 0;let n=0;for(const o of Object.values(d.subs||{})){try{const c=await decode(o.code);c.id=subId(c);c.code=o.code;if(!G.subs[c.id]){G.subs[c.id]=c;n++}}catch(err){}}Object.assign(G.groups,d.groups||{});saveG();render();$("#bkSt").textContent="Cadangan dipulihkan: "+n+" kode ditambahkan."}catch(err){st.textContent="File cadangan tidak dikenali."}}});
+  document.addEventListener("submit",async e=>{e.preventDefault();const id=e.target.id;if(id==="loginF")login();else if(id==="pwF")changePw();else if(id==="identF"){const n=$("#fn").value.trim(),k=$("#fk").value.trim(),a=$("#fa").value.trim(),err=$("#identErr");
+    if(!n||!k||!a){err.textContent="Lengkapi "+[!n&&"nama",!k&&"kelas",!a&&"nomor absen"].filter(Boolean).join(", ")+".";return}if(!/^\d{1,3}$/.test(a)){err.textContent="Nomor absen harus berupa angka.";return}
+    if(!trial){const hs=await idHashes(k,a,n),used=ls.get("tp3d_used",[]);if(hs.some(h=>used.includes(h)||STATE.done.includes(h))){err.textContent="Nama atau nomor absen ini sudah tercatat mengerjakan. Tes hanya dapat dikerjakan satu kali. Untuk melihat hasil, buka dengan kode jawabanmu.";return}ls.set("tp3d_me",{n,k,a})}
+    putAtt({n,k,a,s:Date.now(),ans:{},sub:false});go("home")}});
+  document.addEventListener("keydown",e=>{if(!$("#dlg").hidden&&e.key==="Escape")closeDlg()});
+  render();
+  (async()=>{const C=window.claude;if(C&&C.use){HOSTED=true;try{const u=await C.use("user");if(u&&u.isOwner)isOwner=!!(await u.isOwner())}catch(e){}try{art=await C.use("artifact")}catch(e){art=null}try{dl=await C.use("downloads")}catch(e){dl=null}}accessKnown=true;if(role==="siswa"){myRes=await loadMyRes()}render()})();
+}
+start();
+}
+</script>
+</body>
+</html>
